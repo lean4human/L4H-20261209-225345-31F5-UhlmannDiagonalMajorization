@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-225345-31F5-UhlmannDiagonalMajorization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be any positive integer, $P\\in\\mathbb{R}^{n\\times n}$ any symmetric positive-definite matrix, and $d\\in\\mathbb{R}^n$ any real vector. Set $D=\\operatorname{diag}(d)$, $M=PDP^{-1}$, and $v=(M_{ii})_{i=1}^{n}$. Is the spectrum vector $d$ always majorized by the diagonal vector $v$, that is, does $d\\prec v$ hold for every such choice? Equivalently, must there exist a doubly stochastic matrix $S\\in\\mathbb{R}^{n\\times n}$ such that $d=Sv$? Prove or disprove this universal assertion.",
+          "title": "Uhlmann's unrestricted diagonal-spectrum majorization question",
+          "value": "The question asks whether the reverse spectral majorization property of the special PD-diagonalizable class extends to every dimension, determining the scope of methods that infer spectral information from diagonal entries."
+        },
+        "zh": {
+          "statement": "设 $n$ 为任意正整数，$P\\in\\mathbb{R}^{n\\times n}$ 为任意实对称正定矩阵，$d\\in\\mathbb{R}^n$ 为任意实向量。令 $D=\\operatorname{diag}(d)$、$M=PDP^{-1}$，并记 $v=(M_{ii})_{i=1}^{n}$。对于任意这样的选取，谱向量 $d$ 是否总是被对角元向量 $v$ 主序，即 $d\\prec v$ 是否恒成立？等价地，是否必存在双随机矩阵 $S\\in\\mathbb{R}^{n\\times n}$ 使得 $d=Sv$？请证明或否证这一全称命题。",
+          "title": "Uhlmann 的无维数限制对角元与谱的主序问题",
+          "value": "该问题考察特殊正定相似对角化矩阵的反向谱主序性质能否扩展至任意维数，从而确定利用对角元推断谱信息的方法的适用范围。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jeffrey Uhlmann"
+        ],
+        "locator": "Section 4, “Generalized PD-Diagonalizable (GPDD) Matrices,” p. 7 (PDF p. 7), paragraph beginning “We note that the proven SPDD majorization relationship” and ending “counterexamples that constrain such generalizations”. The majorization direction is specified by Section 3, Majorization Theorem and Eq. (3.2), p. 5.",
+        "path": "README.md",
+        "prior_credit": "Jeffrey Uhlmann raised the unrestricted extension in Section 4 of arXiv:2309.01302v1. The cited TrureTuring result refutes the universal assertion by a seven-dimensional real symmetric positive-definite similarity of a real diagonal matrix.",
+        "revision": "027687ac95a618c4064b44175edac35a3389a410",
+        "sha256": "10700dab2108155ddfbce8310877d237a52f6b6a9f160dc94725c00bc84da582"
+      },
+      "state": "preparing",
+      "target_digest": "0010e4b5d672022766e0f9f4c47a1740b86ce580fb49b0700f6cc7f29ba6bbbb"
+    }
+  }
 }

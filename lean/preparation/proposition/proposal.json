@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be any positive integer",
+      "id": "dimension",
+      "lean_fragment": "∀ (n : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Positive definiteness means $P=P^{\\mathsf T}$ and $x^{\\mathsf T}Px>0$ for every nonzero $x\\in\\mathbb{R}^n$.",
+      "id": "positive-definite-similarity",
+      "lean_fragment": "(P : Matrix (Fin n) (Fin n) ℝ), P.PosDef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$d\\in\\mathbb{R}^n$ any real vector. Set $D=\\operatorname{diag}(d)$, $M=PDP^{-1}$, and $v=(M_{ii})_{i=1}^{n}$.",
+      "id": "diagonal-and-spectrum",
+      "lean_fragment": "∀ d : Fin n → ℝ,\n    ∃ S ∈ doublyStochastic ℝ (Fin n),\n      d = S *ᵥ (fun i => (P * diagonal d * P⁻¹) i i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the spectrum vector $d$ always majorized by the diagonal vector $v$, that is, does $d\\prec v$ hold for every such choice?",
+      "id": "majorization-direction",
+      "lean_fragment": "d = S *ᵥ (fun i => (P * diagonal d * P⁻¹) i i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A doubly stochastic matrix has nonnegative entries and every row sum and column sum equals $1$.",
+      "id": "doubly-stochastic-witness",
+      "lean_fragment": "∃ S ∈ doublyStochastic ℝ (Fin n),\n      d = S *ᵥ (fun i => (P * diagonal d * P⁻¹) i i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target also includes the vacuous zero-dimensional case.",
+      "id": "empty-dimension",
+      "lean_fragment": "∀ (n : ℕ) (P : Matrix (Fin n) (Fin n) ℝ), P.PosDef → ∀ d : Fin n → ℝ,\n    ∃ S ∈ doublyStochastic ℝ (Fin n),\n      d = S *ᵥ (fun i => (P * diagonal d * P⁻¹) i i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-027687ac95a618c4064b44175edac35a3389a410",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the real unrestricted question through the doubly stochastic vector image of Eq. (3.2). The fixed TrureTuring declaration gives a seven-dimensional refutation of the same universal assertion.",
+      "credit": "Jeffrey Uhlmann raised the unrestricted question in arXiv:2309.01302v1, Section 4, p. 7. The TrureTuring project formalized the later seven-dimensional refutation in UhlmannDiagonalMajorizationRefutation.result at b253d330cf4d798996da941c53ba792e34f46e40.",
+      "motivation": "Uhlmann asks in Section 4 whether the diagonal can always majorize the spectrum of a real positive-definite similarity of a diagonal matrix. A uniform answer determines the scope of the diagonal-based spectral comparison introduced for the dimension-restricted class.",
+      "statement": "Let $n$ be any positive integer, $P\\in\\mathbb{R}^{n\\times n}$ any symmetric positive-definite matrix, and $d\\in\\mathbb{R}^n$ any real vector. Set $D=\\operatorname{diag}(d)$, $M=PDP^{-1}$, and $v=(M_{ii})_{i=1}^{n}$. Is the spectrum vector $d$ always majorized by the diagonal vector $v$, that is, does $d\\prec v$ hold for every such choice? Equivalently, must there exist a doubly stochastic matrix $S\\in\\mathbb{R}^{n\\times n}$ such that $d=Sv$? Prove or disprove this universal assertion.",
+      "title": "Uhlmann's unrestricted diagonal-spectrum majorization question"
+    },
+    "zh": {
+      "contribution": "冻结命题以式 (3.2) 的双随机矩阵作用精确表达实域上的无维数限制提问。TrureTuring 的固定声明用七维反例否证同一全称断言。",
+      "credit": "原提问出自 Jeffrey Uhlmann 的 arXiv:2309.01302v1，第 4 节第 7 页。后续七维形式化否证来自 TrureTuring 固定提交 b253d330cf4d798996da941c53ba792e34f46e40 的 UhlmannDiagonalMajorizationRefutation.result。",
+      "motivation": "Jeffrey Uhlmann 在第 4 节追问，实对角矩阵经实对称正定矩阵作相似变换后，对角元能否在任意维数下主序其谱。这个全称问题决定了第 3 节所述对角元与谱比较的适用范围。",
+      "statement": "设 $n$ 为任意正整数，$P\\in\\mathbb{R}^{n\\times n}$ 为任意实对称正定矩阵，$d\\in\\mathbb{R}^n$ 为任意实向量。令 $D=\\operatorname{diag}(d)$、$M=PDP^{-1}$，并记 $v=(M_{ii})_{i=1}^{n}$。对于任意这样的选取，谱向量 $d$ 是否总是被对角元向量 $v$ 主序，即 $d\\prec v$ 是否恒成立？等价地，是否必存在双随机矩阵 $S\\in\\mathbb{R}^{n\\times n}$ 使得 $d=Sv$？请证明或否证这一全称命题。",
+      "title": "Uhlmann 的无维数限制对角元与谱的主序问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-225345-31F5-UhlmannDiagonalMajorization",
+  "review_scope": {
+    "boundary_cases": "When n is zero, take the unique empty S. Entry constraints and all row and column sum constraints range over an empty index set, and both sides of the vector equality are the unique empty vector.",
+    "correspondence": {
+      "conclusion": "For each dimension, each P satisfying the hypothesis, and each diagonal vector d, there must exist a real matrix S with nonnegative entries and row and column sums one such that S sends the diagonal vector v to d.",
+      "correspondence": "Fin n indexes the real P, D and S. Matrix.diagonal constructs D from d, the inverse is the inverse of the positive-definite P, and equal row and column indices extract v. Matrix.mulVec realizes the image of v under S.",
+      "definitions": "The eigenvalue vector d lists the diagonal entries of D with multiplicity. The vector v lists the diagonal entries of P D P⁻¹. Section 3, Eq. (3.2), defines d ≺ v by d = Sv for a doubly stochastic S.",
+      "hypotheses": "The real similarity matrix P is symmetric and has strictly positive quadratic form on every nonzero real vector, expressed by Matrix.PosDef. The entries of D range over all real numbers.",
+      "reviewer": "site-review-s5NomtAHaHXh5x9_SdnTdpARC5WPsbesaGo0tdgeTKI",
+      "scope": "The selected scope is the real uniform extension from Section 4, with the direction specified by Section 3’s theorem in words and Eq. (3.2). Section 3’s later displays and the Section 4 Kronecker corollary have an inconsistent written direction. The IRGA conjecture, the size-five and size-six cases, and the complex extension have separate source coordinates.",
+      "source_statement": "The frozen README asks whether the diagonal majorizes the spectrum for every positive dimension and every real symmetric positive-definite similarity of a real diagonal matrix. This is the real unrestricted extension discussed in Uhlmann’s arXiv v1, Section 4, p. 7."
+    },
+    "dependencies": "The target imports Mathlib and uses its finite real Matrix.PosDef, Matrix.diagonal, matrix inverse, doublyStochastic and multiplication of a matrix by a vector. The fixed TrureTuring declaration supplies the later proof citation.",
+    "domains": "The source uses finite positive dimensions, real square matrices and real column vectors. Fin n models the finite index set and the Lean natural-number binder also supplies the explicitly documented empty dimension.",
+    "nonvacuity": "In each positive dimension the identity matrix satisfies the positive-definite premise and every real diagonal vector is allowed. There is no dimensional cap and the quantifier order permits S to depend on P and d.",
+    "preparer": "site-publication-027687ac95a618c4064b44175edac35a3389a410",
+    "reviewer": "site-review-s5NomtAHaHXh5x9_SdnTdpARC5WPsbesaGo0tdgeTKI",
+    "source_sha256": "10700dab2108155ddfbce8310877d237a52f6b6a9f160dc94725c00bc84da582",
+    "target_digest": "0010e4b5d672022766e0f9f4c47a1740b86ce580fb49b0700f6cc7f29ba6bbbb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jeffrey Uhlmann"
+    ],
+    "locator": "Section 4, “Generalized PD-Diagonalizable (GPDD) Matrices,” p. 7 (PDF p. 7), paragraph beginning “We note that the proven SPDD majorization relationship” and ending “counterexamples that constrain such generalizations”. The majorization direction is specified by Section 3, Majorization Theorem and Eq. (3.2), p. 5.",
+    "path": "README.md",
+    "prior_credit": "Jeffrey Uhlmann raised the unrestricted extension in Section 4 of arXiv:2309.01302v1. The cited TrureTuring result refutes the universal assertion by a seven-dimensional real symmetric positive-definite similarity of a real diagonal matrix.",
+    "revision": "027687ac95a618c4064b44175edac35a3389a410",
+    "sha256": "10700dab2108155ddfbce8310877d237a52f6b6a9f160dc94725c00bc84da582"
+  },
+  "source_digest": "10700dab2108155ddfbce8310877d237a52f6b6a9f160dc94725c00bc84da582",
+  "sources": {
+    "README.md": {
+      "sha256": "10700dab2108155ddfbce8310877d237a52f6b6a9f160dc94725c00bc84da582"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\n/-- The spectrum of every real positive-definite similarity of a real diagonal\nmatrix is majorized by its diagonal, without restriction on dimension. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (P : Matrix (Fin n) (Fin n) ℝ), P.PosDef → ∀ d : Fin n → ℝ,\n    ∃ S ∈ doublyStochastic ℝ (Fin n),\n      d = S *ᵥ (fun i => (P * diagonal d * P⁻¹) i i)\n",
+    "state": "preparing",
+    "target_digest": "0010e4b5d672022766e0f9f4c47a1740b86ce580fb49b0700f6cc7f29ba6bbbb"
+  },
+  "target_id": "proposition"
+}

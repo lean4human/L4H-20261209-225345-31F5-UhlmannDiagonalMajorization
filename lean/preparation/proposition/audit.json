@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0, the empty matrix meets all doubly stochastic constraints and the empty-vector equation holds.",
+      "clause": "dimension",
+      "conclusion": "The existence of S is required for each dimension and each admissible P and d in that dimension.",
+      "definitions": "Fin n indexes the n coordinates and agrees with the manuscript’s one-based indexing after relabeling.",
+      "dependencies": "The target uses the natural numbers and Mathlib finite matrix and vector index types for this quantifier.",
+      "hypotheses": "No upper bound on the dimension is imposed by this clause. The positive-definite premise is applied to P for each n.",
+      "nonvacuity": "The identity matrix exists and is positive definite for every positive dimension in the source.",
+      "quantifiers": "The source universal quantifier ranges over all positive integers and the Lean binder ranges over all natural numbers.",
+      "scope_and_credit": "The removal of the dimension restriction follows Uhlmann’s arXiv v1 discussion in Section 4, p. 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique empty matrix has vacuous symmetry and strict positivity conditions because every empty vector is zero.",
+      "clause": "positive-definite-similarity",
+      "conclusion": "For each P satisfying this premise the target asks for the doubly stochastic relation for every real diagonal input.",
+      "definitions": "Over the real field, the Hermitian part of Matrix.PosDef is symmetry and its strict quadratic-form condition gives the manuscript’s positivity.",
+      "dependencies": "This premise is supplied by Mathlib’s Matrix.PosDef on a finite square matrix over the real field.",
+      "hypotheses": "P is real, square and positive definite. Positive definiteness makes P invertible, so the inverse in the similarity is well defined.",
+      "nonvacuity": "Taking P to be the identity satisfies the premise and allows every real diagonal vector in any positive dimension.",
+      "quantifiers": "The same P is universally chosen in a fixed dimension, and its quadratic form must be positive on every nonzero real vector.",
+      "scope_and_credit": "The real symmetric positive-definite similarity comes from the Section 3 definition and the Section 4 extension in Uhlmann’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repetition in the spectrum requires no special treatment, and in dimension zero the diagonal and spectrum vectors are both empty.",
+      "clause": "diagonal-and-spectrum",
+      "conclusion": "Similarity preserves eigenvalues with multiplicity, so d supplies the spectrum vector used on the left of the conclusion and the diagonal vector supplies the input to S.",
+      "definitions": "Matrix.diagonal d forms D, the matrix product forms P D P⁻¹, and repeated index i extracts its ith diagonal entry.",
+      "dependencies": "The fragment uses Mathlib’s Matrix.diagonal, finite matrix multiplication and matrix inverse, with symmetry and invertibility coming from P.PosDef.",
+      "hypotheses": "The manuscript permits any real entries in d, including negative, zero and repeated entries. The Lean binder has the same scope.",
+      "nonvacuity": "For the identity similarity, P D P⁻¹ equals D and every choice of the real diagonal vector is available.",
+      "quantifiers": "The binder for d ranges over every real vector on Fin n after P is chosen and before S is chosen.",
+      "scope_and_credit": "The matrix model is the real PD-diagonalizable model from Sections 3 and 4 of Uhlmann’s paper. The ordering of the vector d comes from D.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For dimension one the two vectors agree and the one-by-one identity matrix witnesses the relation. In dimension zero the equation is automatic.",
+      "clause": "majorization-direction",
+      "conclusion": "The frozen equality places the eigenvalue vector d on the left and applies S to the diagonal vector on the right, so it expresses d ≺ v.",
+      "definitions": "Equation (3.2) takes the majorized vector as the output and the majorizing vector as the input of the doubly stochastic matrix.",
+      "dependencies": "The formula uses Mathlib’s matrix-vector multiplication and the doublyStochastic membership on the preceding target line.",
+      "hypotheses": "Invertibility follows from the preceding positive-definiteness premise. No extra condition on trace, entry signs or order is imposed on the input vector.",
+      "nonvacuity": "When d is fixed and P varies, the diagonal vector is taken from each resulting similarity, so the conclusion concerns every admissible similarity.",
+      "quantifiers": "Each tuple n, P and d determines a diagonal vector v. A possibly different witness S is permitted for each tuple.",
+      "scope_and_credit": "The chosen direction follows the Section 3 theorem in words and Eq. (3.2), carried into the unrestricted Section 4 question. Equations (3.4)–(3.7) and the written Kronecker proof have reversed displays.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty index set there are no entry, row or column constraints, so the unique empty S is admitted.",
+      "clause": "doubly-stochastic-witness",
+      "conclusion": "Existence of an S with these properties and the displayed vector equality is the full requested relation.",
+      "definitions": "Doubly stochastic membership requires entrywise nonnegativity and each row and column sum equal to one over the reals.",
+      "dependencies": "The relation is expressed directly with Mathlib’s doublyStochastic set and the matrix-vector product.",
+      "hypotheses": "The doubly stochastic clauses constrain S, and the separate positive-definite premise constrains P.",
+      "nonvacuity": "The identity matrix is doubly stochastic in positive dimensions. The target further requires that the chosen S satisfy the vector equation.",
+      "quantifiers": "The witness matrix is existentially quantified inside all input quantifiers, and its constraints apply to each entry, row and column.",
+      "scope_and_credit": "Uhlmann’s Section 3 supplies the stochastic definition, and Section 4 leaves the choice of a general witness open.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The true empty instance leaves the positive-dimensional universal assertion equivalent to the natural-number formulation.",
+      "clause": "empty-dimension",
+      "conclusion": "Choose the unique empty S. The membership constraints are vacuous and both sides of the requested equality are the empty vector.",
+      "definitions": "Fin 0 is empty, hence every matrix and vector with these indices is the unique empty matrix or vector.",
+      "dependencies": "The boundary argument uses finite indexing, the entry and row and column conditions in Mathlib, and extensionality for empty vectors.",
+      "hypotheses": "The symmetry and positive quadratic form conditions are automatic on empty indices and on the empty type of nonzero vectors.",
+      "nonvacuity": "The empty instance has an actual witness and the positive-dimensional instances still have admissible identity similarities.",
+      "quantifiers": "The natural-number quantifier includes zero, a boundary case explicitly disclosed in both published-language assumptions.",
+      "scope_and_credit": "The manuscript discloses a formal boundary convention in addition to Uhlmann’s positive matrix dimensions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "787a229843e047b57c3e97a6a8cee499886c6169858878f41aaf63c2f87a54ea",
+  "repository": "lean4human/L4H-20261209-225345-31F5-UhlmannDiagonalMajorization",
+  "reviewer_operation": "site-review-s5NomtAHaHXh5x9_SdnTdpARC5WPsbesaGo0tdgeTKI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README covers the positive-dimensional quantifier, the real symmetric positive-definite similarity, the unrestricted real diagonal entries, the derived spectrum and diagonal vectors, the direction of majorization and the stochastic witness. It also discloses the automatically true empty case. Section 3, p. 5 supplies the matrix model, theorem direction in words and Eq. (3.2). Section 4, p. 7 asks about the unrestricted assertion. The full Lean conclusion matches the README and the seven-dimensional refutation is cited separately as prior work.",
+  "source_digest": "10700dab2108155ddfbce8310877d237a52f6b6a9f160dc94725c00bc84da582",
+  "target_id": "proposition"
+}

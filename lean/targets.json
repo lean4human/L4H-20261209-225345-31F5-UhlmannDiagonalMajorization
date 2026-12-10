@@ -24,6 +24,30 @@
           "value": "该问题考察特殊正定相似对角化矩阵的反向谱主序性质能否扩展至任意维数，从而确定利用对角元推断谱信息的方法的适用范围。"
         }
       },
+      "review": {
+        "boundary_cases": "When n is zero, take the unique empty S. Entry constraints and all row and column sum constraints range over an empty index set, and both sides of the vector equality are the unique empty vector.",
+        "correspondence": {
+          "conclusion": "For each dimension, each P satisfying the hypothesis, and each diagonal vector d, there must exist a real matrix S with nonnegative entries and row and column sums one such that S sends the diagonal vector v to d.",
+          "correspondence": "Fin n indexes the real P, D and S. Matrix.diagonal constructs D from d, the inverse is the inverse of the positive-definite P, and equal row and column indices extract v. Matrix.mulVec realizes the image of v under S.",
+          "definitions": "The eigenvalue vector d lists the diagonal entries of D with multiplicity. The vector v lists the diagonal entries of P D P⁻¹. Section 3, Eq. (3.2), defines d ≺ v by d = Sv for a doubly stochastic S.",
+          "hypotheses": "The real similarity matrix P is symmetric and has strictly positive quadratic form on every nonzero real vector, expressed by Matrix.PosDef. The entries of D range over all real numbers.",
+          "reviewer": "site-review-s5NomtAHaHXh5x9_SdnTdpARC5WPsbesaGo0tdgeTKI",
+          "scope": "The selected scope is the real uniform extension from Section 4, with the direction specified by Section 3’s theorem in words and Eq. (3.2). Section 3’s later displays and the Section 4 Kronecker corollary have an inconsistent written direction. The IRGA conjecture, the size-five and size-six cases, and the complex extension have separate source coordinates.",
+          "source_statement": "The frozen README asks whether the diagonal majorizes the spectrum for every positive dimension and every real symmetric positive-definite similarity of a real diagonal matrix. This is the real unrestricted extension discussed in Uhlmann’s arXiv v1, Section 4, p. 7."
+        },
+        "dependencies": "The target imports Mathlib and uses its finite real Matrix.PosDef, Matrix.diagonal, matrix inverse, doublyStochastic and multiplication of a matrix by a vector. The fixed TrureTuring declaration supplies the later proof citation.",
+        "domains": "The source uses finite positive dimensions, real square matrices and real column vectors. Fin n models the finite index set and the Lean natural-number binder also supplies the explicitly documented empty dimension.",
+        "evidence": {
+          "audit_sha256": "57e7d2ea9219f8badcf9522a02c602e2d25e4fdb0b0f97982636f2e22d2468da",
+          "owner_pull_request": 1,
+          "proposal_sha256": "787a229843e047b57c3e97a6a8cee499886c6169858878f41aaf63c2f87a54ea"
+        },
+        "nonvacuity": "In each positive dimension the identity matrix satisfies the positive-definite premise and every real diagonal vector is allowed. There is no dimensional cap and the quantifier order permits S to depend on P and d.",
+        "preparer": "site-publication-027687ac95a618c4064b44175edac35a3389a410",
+        "reviewer": "site-review-s5NomtAHaHXh5x9_SdnTdpARC5WPsbesaGo0tdgeTKI",
+        "source_sha256": "10700dab2108155ddfbce8310877d237a52f6b6a9f160dc94725c00bc84da582",
+        "target_digest": "0010e4b5d672022766e0f9f4c47a1740b86ce580fb49b0700f6cc7f29ba6bbbb"
+      },
       "source": {
         "authors": [
           "Jeffrey Uhlmann"
@@ -34,7 +58,7 @@
         "revision": "027687ac95a618c4064b44175edac35a3389a410",
         "sha256": "10700dab2108155ddfbce8310877d237a52f6b6a9f160dc94725c00bc84da582"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0010e4b5d672022766e0f9f4c47a1740b86ce580fb49b0700f6cc7f29ba6bbbb"
     }
   }
